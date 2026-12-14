@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奄美市観光マナーガイド | Amami Tourism Manner Guide</title>
+
+<style>
+  :root {
+    --primary: #0077b6;
+    --secondary: #00b4d8;
+    --accent: #ff9f1c;
+    --danger: #e63946;
+    --bg: #f4f9fb;
+    --text: #333;
+  }
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  header h1 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .lang-btn {
+    background: white;
+    color: var(--primary);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  h2 {
+    color: var(--primary);
+    border-left: 5px solid var(--secondary);
+    padding-left: 10px;
+    font-size: 1.25rem;
+    margin-top: 0;
+  }
+
+  /* クイックマナー宣言 */
+  .pledge-box {
+    text-align: center;
+    background: #e0f7fa;
+    border: 2px solid var(--secondary);
+  }
+  .pledge-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s;
+  }
+  .pledge-btn:hover {
+    transform: scale(1.03);
+  }
+  .pledge-btn.done {
+    background: #2a9d8f;
+    cursor: default;
+  }
+
+  /* マップ */
+  .map-board {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    background: linear-gradient(180deg, #caf0f8 0%, #90e0ef 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #ade8f4;
+  }
+  .island-shape {
+    position: absolute;
+    top: 40px;
+    left: 15%;
+    width: 70%;
+    height: 280px;
+    background: #a7c957;
+    border-radius: 45% 55% 60% 40% / 50% 40% 60% 50%;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+  }
+  .road-line {
+    position: absolute;
+    top: 160px;
+    left: 20%;
+    width: 60%;
+    height: 8px;
+    background: #6c757d;
+    border-radius: 4px;
+    transform: rotate(-12deg);
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+  .pin:hover {
+    transform: translate(-50%, -55%) scale(1.08);
+    z-index: 10;
+  }
+  .pin.danger {
+    border-color: var(--danger);
+    background: #fff0f3;
+    color: var(--danger);
+  }
+  .spot-info {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  
+  /* ルール集 */
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+  }
+  .rule-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    background: #fafafa;
+  }
+  .rule-icon {
+    font-size: 3rem;
+    margin-bottom: 8px;
+  }
+  .rule-title {
+    font-weight: bold;
+    color: var(--danger);
+    margin-bottom: 5px;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="header-title">🌴 奄美市観光マナーガイド</h1>
+  <button class="lang-btn" onclick="toggleLang()" id="lang-btn">English</button>
+</header>
+
+<div class="container">
+
+  <!-- 1. トップ画面：クイックマナー宣言 -->
+  <div class="card pledge-box">
+    <h2 id="pledge-title" style="border:none; padding:0;">美しい奄美を守るために</h2>
+    <p id="pledge-desc">奄美の豊かな自然と地域の暮らしを守るため、観光ルールの遵守にご協力ください。</p>
+    <button class="pledge-btn" id="pledge-btn" onclick="makePledge()">✋ 地域のルールを守ります</button>
+    <p id="pledge-msg" style="font-weight:bold; color:#2a9d8f; margin-top:10px;"></p>
+  </div>
+
+  <!-- 2. マナーマップ機能 -->
+  <div class="card">
+    <h2 id="map-title">🗺️ 奄美マナーマップ</h2>
+    <p id="map-desc">マップ上のピンをクリックすると、ゴミ箱・喫煙所や警告エリアの詳細が表示されます。</p>
+    
+    <div class="map-board">
+      <div class="island-shape"></div>
+      <div class="road-line"></div>
+      
+      <button class="pin" style="top: 32%; left: 48%;" onclick="showSpot(0)" id="pin0">🗑️ ゴミ箱</button>
+      <button class="pin" style="top: 48%; left: 38%;" onclick="showSpot(1)" id="pin1">🚬 喫煙所</button>
+      <button class="pin danger" style="top: 28%; left: 68%;" onclick="showSpot(2)" id="pin2">🚫 集落・私有地注意</button>
+      <button class="pin danger" style="top: 65%; left: 55%;" onclick="showSpot(3)" id="pin3">🚗 スピード注意</button>
+    </div>
+
+    <div class="spot-info" id="spot-info">
+      👆 上のマップのピンをクリックして詳細を確認してください。
+    </div>
+  </div>
+
+  <!-- 3. 地域のルール集・ガイド機能 -->
+  <div class="card">
+    <h2 id="rules-title">📋 地域のルール集（やってはいけないこと）</h2>
+    <div class="rule-grid">
+      <div class="rule-item">
+        <div class="rule-icon">🚯</div>
+        <div class="rule-title" id="r1-t">ポイ捨て・ゴミ放置禁止</div>
+        <p id="r1-d">砂浜や道路へのゴミ捨ては厳禁です。持ち帰るか指定のゴミ箱へ。</p>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">🚭</div>
+        <div class="rule-title" id="r2-t">歩きタバコ・砂浜での喫煙禁止</div>
+        <p id="r2-d">喫煙は必ずマップ上の指定喫煙所をご利用ください。</p>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">🚧</div>
+        <div class="rule-title" id="r3-t">私有地・集落への無断侵入禁止</div>
+        <p id="r3-d">写真撮影のために住民の敷地や畑へ勝手に入らないでください。</p>
+      </div>
+      <div class="rule-item">
+        <div class="rule-icon">🐢</div>
+        <div class="rule-title" id="r4-t">スピード超過・路上駐車禁止</div>
+        <p id="r4-d">希少動物（アマミノクロウサギ等）の飛び出し注意！徐行運転を。</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Amami City Sustainable Tourism Project
+</footer>
+
+<script>
+  let currentLang = 'ja';
+  let isPledged = false;
+  let selectedSpot = -1;
+
+  const content = {
+    ja: {
+      headerTitle: "🌴 奄美市観光マナーガイド",
+      langBtn: "English",
+      pledgeTitle: "美しい奄美を守るために",
+      pledgeDesc: "奄美の豊かな自然と地域の暮らしを守るため、観光ルールの遵守にご協力ください。",
+      pledgeBtn: "✋ 地域のルールを守ります",
+      pledgeBtnDone: "✅ ルール遵守を宣言しました！",
+      pledgeMsg: "ご協力ありがとうございます！素晴らしい奄美の旅をお楽しみください。",
+      mapTitle: "🗺️ 奄美マナーマップ",
+      mapDesc: "マップ上のピンをクリックすると、ゴミ箱・喫煙所や警告エリアの詳細が表示されます。",
+      spotDefault: "👆 マップ上のピンを選択してください。",
+      spots: [
+        "【🗑️ ゴミ箱設置地点】観光案内所・商店街周辺に公共ゴミ箱および指定喫煙所があります。",
+        "【🚬 喫煙所】指定の喫煙所・ゴミ回収ボックスが設置されています。砂浜での喫煙・ポイ捨ては禁止です。",
+        "【⚠️ 原生林（警告エリア）】認定ツアーガイドの同行が必要です。動植物の採取・無断立ち入りは厳禁です。",
+        "【⚠️ 集落内の生活道路（警告エリア）】地域住民の生活空間です。路上駐車・私有地への立ち入り・無断撮影は禁止です。"
+      ],
+      rulesTitle: "📋 観光ルール・マナー集",
+      r1Title: "ポイ捨て厳禁",
+      r1Desc: "ゴミは必ず持ち帰るか、指定のゴミ箱へ捨ててください。",
+      r2Title: "無断撮影・立ち入り禁止",
+      r2Desc: "住民のプライバシーや神聖な場所（拝所など）への立ち入り・無断撮影は禁止です。",
+      r3Title: "自然・野生生物の保護",
+      r3Desc: "動植物の採取禁止。夜間はアマミノクロウサギ等の飛び出しに注意し徐行してください。",
+      footerText: "© 2026 奄美市観光マナー啓発プロジェクト"
+    },
+    en: {
+      headerTitle: "🌴 Amami Tourism Manner Guide",
+      langBtn: "日本語",
+      pledgeTitle: "Protect Beautiful Amami",
+      pledgeDesc: "Please follow local tourism rules to protect Amami's rich nature and community life.",
+      pledgeBtn: "✋ I Promise to Follow Local Rules",
+      pledgeBtnDone: "✅ Thank You for Your Pledge!",
+      pledgeMsg: "Thank you for your cooperation! Enjoy your stay in Amami.",
+      mapTitle: "🗺️ Amami Manner Map",
+      mapDesc: "Click on the pins on the map to see trash cans, smoking areas, and restricted zones.",
+      spotDefault: "👆 Please select a pin on the map.",
+      spots: [
+        "[🗑️ Trash Can Location] Public trash cans and designated smoking areas are available near the tourist info center.",
+        "[🚬 Smoking Area] Designated smoking area and trash bins available. No smoking or littering on the beach.",
+        "[⚠️ Primeval Forest (Warning)] Certified tour guide required. Collecting plants/animals is strictly prohibited.",
+        "[⚠️ Local Village Roads (Warning)] Residential area. No street parking, trespassing on private property, or unauthorized photos."
+      ],
+      rulesTitle: "📋 Tourism Rules & Manners",
+      r1Title: "No Littering",
+      r1Desc: "Please take your trash home or dispose of it in designated trash cans.",
+      r2Title: "No Trespassing or Unauthorized Photos",
+      r2Desc: "Respect residents' privacy. Do not enter sacred sites or take photos without permission.",
+      r3Title: "Protect Nature & Wildlife",
+      r3Desc: "Do not collect plants or animals. Drive slowly at night to protect Amami rabbits.",
+      footerText: "© 2026 Amami City Tourism Manner Project"
+    }
+  };
+
+  function makePledge() {
+    isPledged = true;
+    const btn = document.getElementById('pledge-btn');
+    btn.classList.add('done');
+    updateTexts();
+  }
+
+  function showSpot(index) {
+    selectedSpot = index;
+    document.getElementById('spot-info').textContent = content[currentLang].spots[index];
+  }
+
+  function toggleLang() {
+    currentLang = (currentLang === 'ja') ? 'en' : 'ja';
+    updateTexts();
+  }
+
+  function updateTexts() {
+    const t = content[currentLang];
+    document.getElementById('header-title').textContent = t.headerTitle;
+    document.getElementById('lang-btn').textContent = t.langBtn;
+    document.getElementById('pledge-title').textContent = t.pledgeTitle;
+    document.getElementById('pledge-desc').textContent = t.pledgeDesc;
+    const btn = document.getElementById('pledge-btn');
+    btn.textContent = isPledged ? t.pledgeBtnDone : t.pledgeBtn;
+    document.getElementById('pledge-msg').textContent = isPledged ? t.pledgeMsg : "";
+    document.getElementById('map-title').textContent = t.mapTitle;
+    document.getElementById('map-desc').textContent = t.mapDesc;
+    document.getElementById('spot-info').textContent = (selectedSpot >= 0) ? t.spots[selectedSpot] : t.spotDefault;
+    document.getElementById('rules-title').textContent = t.rulesTitle;
+    document.getElementById('r1-title').textContent = t.r1Title;
+    document.getElementById('r1-desc').textContent = t.r1Desc;
+    document.getElementById('r2-title').textContent = t.r2Title;
+    document.getElementById('r2-desc').textContent = t.r2Desc;
+    document.getElementById('r3-title').textContent = t.r3Title;
+    document.getElementById('r3-desc').textContent = t.r3Desc;
+    document.getElementById('footer-text').textContent = t.footerText;
+    }
+</script>
+
+</body>
+</html>
